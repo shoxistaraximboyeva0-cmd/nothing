@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odilbek Doschanov | Professional Pilot</title>
+    <style>
+        @import url('[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@700&display=swap)');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #0a192f;
+            --secondary: #64ffda;
+            --accent: #f6c90e;
+            --text: #ccd6f6;
+            --text-light: #8892b0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            animation: fadeOutPreloader 0.5s ease 2.5s forwards;
+        }
+
+        .preloader-plane {
+            font-size: 4rem;
+            animation: flyPreloader 2.5s ease-in-out;
+        }
+
+        @keyframes flyPreloader {
+            0% { transform: translateX(-100vw) rotate(0deg); opacity: 0; }
+            20% { opacity: 1; }
+            50% { transform: translateX(0) rotate(5deg); }
+            100% { transform: translateX(100vw) rotate(-5deg); opacity: 0; }
+        }
+
+        @keyframes fadeOutPreloader {
+            to { opacity: 0; visibility: hidden; }
+        }
+
+        /* Mouse Follower */
+        .mouse-follower {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+            opacity: 0.8;
+            animation: planeFly 2s ease-in-out infinite;
+        }
+
+        @keyframes planeFly {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            text-decoration: none;
+            animation: fadeInDown 1s ease 2.5s both;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links li {
+            animation: fadeInDown 1s ease calc(2.5s + var(--delay)) both;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a192f 0%, #112240 50%, #1a365d 100%);
+        }
+
+        /* Animated clouds */
+        .clouds {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            filter: blur(40px);
+        }
+
+        .cloud:nth-child(1) {
+            width: 500px;
+            height: 200px;
+            top: 20%;
+            left: -100px;
+            animation: floatCloud 30s linear infinite;
+        }
+
+        .cloud:nth-child(2) {
+            width: 400px;
+            height: 150px;
+            top: 50%;
+            left: -200px;
+            animation: floatCloud 25s linear infinite 5s;
+        }
+
+        .cloud:nth-child(3) {
+            width: 600px;
+            height: 250px;
+            top: 70%;
+            left: -300px;
+            animation: floatCloud 35s linear infinite 10s;
+        }
+
+        @keyframes floatCloud {
+            from { transform: translateX(0); }
+            to { transform: translateX(calc(100vw + 600px)); }
+        }
+
+        /* Stars */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Flying plane animation */
+        .flying-plane {
+            position: absolute;
+            font-size: 3rem;
+            animation: flyAcross 15s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes flyAcross {
+            0% { 
+                transform: translate(-100px, 0) rotate(-5deg); 
+                opacity: 0;
+            }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { 
+                transform: translate(calc(100vw + 100px), -100px) rotate(-5deg); 
+                opacity: 0;
+            }
+        }
+
+        /* Premium stickers */
+        .premium-sticker {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatSticker 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatSticker {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 2rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease 2.8s both;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 10vw, 7rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1s ease 3s both, shimmer 3s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            animation: fadeInUp 1s ease 3.2s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease 3.4s both;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--secondary);
+            display: block;
+            line-height: 1;
+        }
+
+        .stat-number span {
+            display: inline-block;
+            animation: countUp 2s ease 3.5s both;
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 0.5rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: fadeInUp 1s ease 3.6s both, bounce 2s ease-in-out infinite 4s;
+        }
+
+        .scroll-indicator a {
+            color: var(--secondary);
+            font-size: 2rem;
+            text-decoration: none;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-tag {
+            color: var(--secondary);
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: white;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            transform: perspective(1000px) rotateY(-5deg);
+            transition: transform 0.5s ease;
+        }
+
+        .about-image-wrapper:hover {
+            transform: perspective(1000px) rotateY(0deg);
+        }
+
+        .pilot-avatar {
+            width: 100%;
+            height: 500px;
+            background: linear-gradient(135deg, #1a365d 0%, #2c5282 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pilot-avatar::before {
+            content: '✈️';
+            font-size: 8rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pilot-avatar::after {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+            animation: shine 3s ease-in-out infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            width: 150px;
+            height: 150px;
+            background: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .about-badge span:first-child {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .about-badge span:last-child {
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .about-content p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(100, 255, 218, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .highlight:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateX(10px);
+        }
+
+        .highlight-icon {
+            font-size: 1.5rem;
+        }
+
+        .highlight-text {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        /* Route Section */
+        .route {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, var(--primary) 0%, #112240 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .route-map {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            padding: 4rem 0;
+        }
+
+        .route-line {
+            position: absolute;
+            top: 50%;
+            left: 15%;
+            width: 70%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            transform: translateY(-50%);
+            border-radius: 2px;
+        }
+
+        .route-line::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            filter: blur(10px);
+            opacity: 0.5;
+        }
+
+        .plane-on-route {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2.5rem;
+            animation: flyRoute 4s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes flyRoute {
+            0%, 100% { left: 15%; }
+            50% { left: 75%; }
+        }
+
+        .route-cities {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 5;
+        }
+
+        .city {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .city-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(100, 255, 218, 0.2) 0%, rgba(246, 201, 14, 0.2) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 3rem;
+            border: 3px solid var(--secondary);
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+        }
+
+        .city-icon::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 2px dashed var(--secondary);
+            border-radius: 50%;
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(100, 255, 218, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(100, 255, 218, 0.6); }
+        }
+
+        .city-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .city-country {
+            color: var(--secondary);
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 8rem 5%;
+            background: var(--primary);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: linear-gradient(135deg, rgba(100, 255, 218, 0.05) 0%, rgba(246, 201, 14, 0.05) 100%);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--accent) 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .skill-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .skill-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .skill-title {
+            font-size: 1.4rem;
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .skill-description {
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .skill-bar {
+            margin-top: 1.5rem;
+            height: 6px;
+            background: rgba(100, 255, 218, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 3px;
+            animation: fillBar 2s ease forwards;
+            transform-origin: left;
+        }
+
+        @keyframes fillBar {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+
+        /* Experience Timeline */
+        .experience {
+            padding: 8rem 5%;
+            background: linear-gradient(180deg, #112240 0%, var(--primary) 100%);
+        }
+
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary) 0%, var(--accent) 100%);
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-content {
+            background: rgba(100, 255, 218, 0.05);
+            border: 1px solid rgba(100, 255, 218, 0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            max-width: 400px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            background: rgba(100, 255, 218, 0.1);
+            transform: scale(1.02);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 2rem;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 2rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--secondary);
+            border-radius: 50%;
+            border: 4px solid var(--primary);
+            z-index: 10;
+        }
+
+        .timeline-year {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-text {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 8rem 5%;
+            background: var(--primary);
+            position: relative;
+        }
+
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-text {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .contact-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--secondary);
+            transition: left 0.3s ease;
+            z-index: -1;
+        }
+
+        .contact-button:hover {
+            color: var(--primary);
+        }
+
+        .contact-button:hover::before {
+            left: 0;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(100, 255, 218, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            border-color: var(--secondary);
+            background: rgba(100, 255, 218, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 5%;
+            background: #0a192f;
+            text-align: center;
+            border-top: 1px solid rgba(100, 255, 218, 0.1);
+        }
+
+        footer p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        footer span {
+            color: var(--secondary);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Scroll animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 968px) {
+            .about-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .about-image-wrapper {
+                transform: none;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 60px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .route-cities {
+                flex-direction: column;
+                gap: 3rem;
+            }
+
+            .route-line {
+                display: none;
+            }
+
+            .plane-on-route {
+                display: none;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .about-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Preloader -->
+    <div class="preloader">
+        <div class="preloader-plane">✈️</div>
+    </div>
+
+    <!-- Mouse Follower -->
+    <div class="mouse-follower">✈️</div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">OD</a>
+        <ul class="nav-links">
+            <li style="--delay: 0.1s"><a href="#home">Bosh sahifa</a></li>
+            <li style="--delay: 0.2s"><a href="#about">Men haqimda</a></li>
+            <li style="--delay: 0.3s"><a href="#route">Yo'nalish</a></li>
+            <li style="--delay: 0.4s"><a href="#skills">Ko'nikmalar</a></li>
+            <li style="--delay: 0.5s"><a href="#experience">Tajriba</a></li>
+            <li style="--delay: 0.6s"><a href="#contact">Aloqa</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg">
+            <div class="clouds">
+                <div class="cloud"></div>
+                <div class="cloud"></div>
+                <div class="cloud"></div>
+            </div>
+            <div class="stars">
+                <script>
+                    document.addEventListener('DOMContentLoaded', function() {
+                        const starsContainer = document.querySelector('.stars');
+                        for(let i = 0; i < 100; i++) {
+                            const star = document.createElement('div');
+                            star.className = 'star';
+                            star.style.left = Math.random() * 100 + '%';
+                            star.style.top = Math.random() * 100 + '%';
+                            star.style.animationDelay = Math.random() * 2 + 's';
+                            star.style.width = Math.random() * 3 + 1 + 'px';
+                            star.style.height = star.style.width;
+                            starsContainer.appendChild(star);
+                        }
+                    });
+                </script>
+            </div>
+            <div class="flying-plane" style="top: 20%;">✈️</div>
+            <div class="premium-sticker" style="top: 30%; left: 10%;">⭐</div>
+            <div class="premium-sticker" style="top: 60%; right: 15%;">🏆</div>
+            <div class="premium-sticker" style="top: 80%; left: 20%;">🎖️</div>
+        </div>
+        
+        <div class="hero-content">
+            <span class="hero-subtitle">Professional Uchuvchi</span>
+            <h1 class="hero-title">Odilbek Doschanov</h1>
+            <p class="hero-description">
+                Portugaliya va Ispaniya orasidagi osmonlarni 12 yildan ortiq tajriba bilan boshqaraman
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number"><span>12+</span></span>
+                    <span class="stat-label">Yillik Tajriba</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number"><span>10000+</span></span>
+                    <span class="stat-label">Parvoz Soatlari</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number"><span>500+</span></span>
+                    <span class="stat-label">Muvaffaqiyatli Reyslar</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <a href="#about">
+                <svg width="30" height="50" viewBox="0 0 30 50">
+                    <rect x="8" y="5" width="14" height="24" rx="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="15" cy="12" r="3" fill="currentColor">
+                        <animate attributeName="cy" values="12;18;12" dur="1.5s" repeatCount="indefinite"/>
+                        <animate attributeName="opacity" values="1;0.3;1" dur="1.5s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-header reveal">
+            <span class="section-tag">Men haqimda</span>
+            <h2 class="section-title">Osmonlardagi Hayot</h2>
+        </div>
+
+        <div class="about-container">
+            <div class="about-image reveal">
+                <div class="about-image-wrapper">
+                    <div class="pilot-avatar"></div>
+                </div>
+                <div class="about-badge">
+                    <span>12+</span>
+                    <span>Yil Tajriba</span>
+                </div>
+            </div>
+
+            <div class="about-content reveal">
+                <h3>Salom! Men Odilbek Doschanovman</h3>
+                <p>
+                    12 yildan ortiq vaqt davomida men Yevropa osmonlarida parvoz qildim. Mening asosiy yo'nalishim 
+                    Portugaliya va Ispaniya o'rtasidagi reyslar bo'lib, bu mamlakatlardagi chiroyli manzaralarni 
+                    yuqoridan tomosha qilish imkoniyatiga egaman.
+                </p>
+                <p>
+                    Uchuvchi bo'lish mening bolaligimdagi orzuim edi va bugun men har kuni ushbu orzuimni 
+                    amalga oshiraman. Har bir parvoz – bu yangi sarguzasht, yangi mas'uliyat va yo'lovchilarni 
+                    manzillariga xavfsiz yetkazish sharafidir.
+                </p>
+                <p>
+                    Bo'sh vaqtimda futbol o'ynashni va musiqa tinglashni yaxshi ko'raman. Mening sevimli qo'shiqchilarim: 
+                    <strong>XXXTentacion</strong>, <strong>Eminem</strong>, <strong>Tupac</strong> va <strong>Xcho</strong>.
+                </p>
+
+                <div class="about-highlights">
+                    <div class="highlight">
+                        <span class="highlight-icon">🛫</span>
+                        <span class="highlight-text">Lissabon - Madrid reyslar</span>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-icon">🎖️</span>
+                        <span class="highlight-text">ATPL Litsenziya</span>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-icon">🌍</span>
+                        <span class="highlight-text">Xalqaro tajriba</span>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-icon">⭐</span>
+                        <span class="highlight-text">Mukofotlangan uchuvchi</span>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-icon">⚽</span>
+                        <span class="highlight-text">Futbol o'yinlari</span>
+                    </div>
+                    <div class="highlight">
+                        <span class="highlight-icon">🎵</span>
+                        <span class="highlight-text">Musiqa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Route Section -->
+    <section class="route" id="route">
+        <div class="section-header reveal">
+            <span class="section-tag">Parvoz yo'nalishi</span>
+            <h2 class="section-title">Portugaliya ↔ Ispaniya</h2>
+        </div>
+
+        <div class="route-map reveal">
+            <div class="route-line"></div>
+            <div class="plane-on-route">✈️</div>
+            
+            <div class="route-cities">
+                <div class="city">
+                    <div class="city-icon">🇵🇹</div>
+                    <h3 class="city-name">Lissabon</h3>
+                    <span class="city-country">Portugaliya</span>
+                </div>
+
+                <div class="city">
+                    <div class="city-icon">🇪🇸</div>
+                    <h3 class="city-name">Madrid</h3>
+                    <span class="city-country">Ispaniya</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="section-header reveal">
+            <span class="section-tag">Professional ko'nikmalar</span>
+            <h2 class="section-title">Mening Tajribam</h2>
+        </div>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <span class="skill-icon">🎯</span>
+                <h3 class="skill-title">Navigatsiya</h3>
+                <p class="skill-description">
+                    Zamonaviy GPS va an'anaviy navigatsiya usullarini qo'llash bo'yicha yuqori malaka
+                </p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 95%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <span class="skill-icon">🌦️</span>
+                <h3 class="skill-title">Ob-havo tahlili</h3>
+                <p class="skill-description">
+                    Murakkab ob-havo sharoitlarini tahlil qilish va xavfsiz qaror qabul qilish
+                </p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 90%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <span class="skill-icon">🛡️</span>
+                <h3 class="skill-title">Xavfsizlik</h3>
+                <p class="skill-description">
+                    Parvoz xavfsizligi protokollarini qat'iy bajarish va favqulodda vaziyatlarni boshqarish
+                </p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 98%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <span class="skill-icon">👥</span>
+                <h3 class="skill-title">Jamoa boshqaruvi</h3>
+                <p class="skill-description">
+                    Ekipaj a'zolari bilan samarali muloqot va hamkorlik qilish
+                </p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 92%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <span class="skill-icon">⚙️</span>
+                <h3 class="skill-title">Texnik bilim</h3>
+                <p class="skill-description">
+                    Samolyot tizimlarini chuqur bilish va texnik muammolarni aniqlash
+                </p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 88%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <span class="skill-icon">🗣️</span>
+                <h3 class="skill-title">Ko'p tillilik</h3>
+                <p class="skill-description">
+                    O'zbek, Ingliz, Ispancha va Portugalcha tillarini bilish
+                </p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width: 85%"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Timeline -->
+    <section class="experience" id="experience">
+        <div class="section-header reveal">
+            <span class="section-tag">Karyera yo'li</span>
+            <h2 class="section-title">Mening Tariximizx</h2>
+        </div>
+
+        <div class="timeline">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2012</span>
+                    <h3 class="timeline-title">Parvoz akademiyasi</h3>
+                    <p class="timeline-text">Professional uchuvchi bo'lish yo'lini boshladim</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2014</span>
+                    <h3 class="timeline-title">Birinchi litsenziya</h3>
+                    <p class="timeline-text">Kommersiya uchuvchisi litsenziyasini oldim (CPL)</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2016</span>
+                    <h3 class="timeline-title">Xalqaro reyslar</h3>
+                    <p class="timeline-text">Yevropa xalqaro reyslarida uchishni boshladim</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2019</span>
+                    <h3 class="timeline-title">Kapitan unvoni</h3>
+                    <p class="timeline-text">Samolyot kapitani sifatida lavozimga tayinlandim</p>
+                </div>
+            </div>
+
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-year">2024</span>
+                    <h3 class="timeline-title">12 yillik yubiley</h3>
+                    <p class="timeline-text">Portugaliya-Ispaniya yo'nalishida tajribali kapitan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container reveal">
+            <div class="section-header">
+                <span class="section-tag">Bog'lanish</span>
+                <h2 class="section-title">Aloqaga Chiqamiz</h2>
+            </div>
+
+            <p class="contact-text">
+                Professional hamkorlik yoki savolllar uchun men bilan bog'laning. 
+                Yangi imkoniyatlar va suhbatlarga doimo ochiqman.
+            </p>
+
+            <a href="mailto:odilbek@example.com" class="contact-button">
+                Xabar Yuborish ✉️
+            </a>
+
+            <div class="social-links">
+                <a href="#" class="social-link">📧</a>
+                <a href="#" class="social-link">💼</a>
+                <a href="#" class="social-link">📱</a>
+                <a href="#" class="social-link">🌐</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 <span>Odilbek Doschanov</span> | Professional Uchuvchi ✈️</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Reveal on scroll animation
+        function reveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', reveal);
+        window.addEventListener('load', reveal);
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for hero section
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent && scrolled < window.innerHeight) {
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroContent.style.opacity = 1 - (scrolled / window.innerHeight);
+            }
+        });
+
+        // Counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target + (element.dataset.suffix || '');
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current) + (element.dataset.suffix || '');
+                }
+            }, 20);
+        }
+
+        // Typing effect for hero subtitle
+        const heroSubtitle = document.querySelector('.hero-subtitle');
+        if (heroSubtitle) {
+            const text = heroSubtitle.textContent;
+            heroSubtitle.textContent = '';
+            let i = 0;
+            setTimeout(() => {
+                const typeInterval = setInterval(() => {
+                    heroSubtitle.textContent += text[i];
+                    i++;
+                    if (i >= text.length) clearInterval(typeInterval);
+                }, 100);
+            }, 2800);
+        }
+
+        // Mouse follower effect
+        document.addEventListener('mousemove', function(e) {
+            const follower = document.querySelector('.mouse-follower');
+            if (follower) {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }
+        });
+    </script>
+</body>
+</html>
